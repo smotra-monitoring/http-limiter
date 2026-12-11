@@ -16,5 +16,9 @@ WORKDIR /usr/local/bin
 
 COPY --from=builder /usr/src/app/target/release/http-limiter .
 
+USER 65534:65534
+
+EXPOSE 8082
+
 # Set the startup command
 CMD ["./http-limiter"]
